@@ -1,0 +1,467 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merry Christmas Daphne!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --evergreen: #0f3d2e;
+            --evergreen-deep: #0a2a20;
+            --burgundy: #8f1d2c;
+            --burgundy-deep: #6d1421;
+            --gold: #d4af61;
+            --gold-soft: #f0d9a0;
+            --cream: #fbf6ec;
+            --paper: #fffaf2;
+            --ink: #2c241c;
+            --muted: #6d5c4d;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Outfit", sans-serif;
+            color: var(--ink);
+            background:
+                radial-gradient(circle at 20% 10%, rgba(212, 175, 97, 0.16), transparent 28%),
+                radial-gradient(circle at 80% 90%, rgba(143, 29, 44, 0.18), transparent 32%),
+                linear-gradient(180deg, var(--evergreen) 0%, var(--evergreen-deep) 100%);
+            overflow-x: hidden;
+        }
+
+        .snow {
+            pointer-events: none;
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .snow span {
+            position: absolute;
+            top: -10px;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.75);
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh);
+            }
+        }
+
+        .stage {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 36px 18px 48px;
+        }
+
+        .gift {
+            width: min(640px, 100%);
+            background: linear-gradient(160deg, #a32334 0%, var(--burgundy) 45%, var(--burgundy-deep) 100%);
+            border-radius: 22px;
+            padding: 34px 28px 28px;
+            position: relative;
+            box-shadow:
+                0 24px 50px rgba(0, 0, 0, 0.35),
+                inset 0 1px 0 rgba(255, 255, 255, 0.12);
+            cursor: pointer;
+            animation: rise 0.7s ease;
+        }
+
+        .gift::before,
+        .gift::after {
+            content: "";
+            position: absolute;
+            background: linear-gradient(180deg, #f3d48a, var(--gold));
+            box-shadow: 0 0 16px rgba(212, 175, 97, 0.35);
+        }
+
+        .gift::before {
+            top: 0;
+            left: 50%;
+            width: 54px;
+            height: 100%;
+            transform: translateX(-50%);
+        }
+
+        .gift::after {
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 54px;
+            transform: translateY(-50%);
+        }
+
+        .bow {
+            position: absolute;
+            top: -28px;
+            left: 50%;
+            width: 92px;
+            height: 72px;
+            transform: translateX(-50%);
+            z-index: 3;
+        }
+
+        .bow::before,
+        .bow::after {
+            content: "";
+            position: absolute;
+            top: 14px;
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(160deg, #f6dc96, #c99a3d);
+            border-radius: 50% 50% 8% 50%;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.22);
+        }
+
+        .bow::before {
+            left: 0;
+            transform: rotate(-38deg);
+        }
+
+        .bow::after {
+            right: 0;
+            transform: rotate(38deg) scaleX(-1);
+        }
+
+        .bow-center {
+            position: absolute;
+            top: 26px;
+            left: 50%;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #efc56a;
+            transform: translateX(-50%);
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+            z-index: 2;
+        }
+
+        .paper {
+            position: relative;
+            z-index: 2;
+            background:
+                linear-gradient(180deg, rgba(255, 255, 255, 0.55), transparent 18%),
+                var(--paper);
+            border-radius: 14px;
+            padding: 34px 28px 26px;
+            text-align: center;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        .year {
+            display: inline-block;
+            margin-bottom: 10px;
+            padding: 4px 12px;
+            border: 1px solid rgba(143, 29, 44, 0.25);
+            border-radius: 999px;
+            color: var(--burgundy);
+            font-size: 0.78rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0 0 18px;
+            font-family: "Cormorant Garamond", serif;
+            font-size: clamp(2.3rem, 6vw, 3.3rem);
+            line-height: 0.95;
+            color: var(--burgundy);
+            font-weight: 600;
+        }
+
+        .cover-frame {
+            margin: 8px auto 22px;
+            max-width: 420px;
+            padding: 10px 10px 18px;
+            background: white;
+            border-radius: 6px;
+            box-shadow: 0 10px 22px rgba(44, 36, 28, 0.16);
+            transform: rotate(-1.4deg);
+        }
+
+        .cover-frame img {
+            display: block;
+            width: 100%;
+            height: 360px;
+            object-fit: cover;
+            object-position: center 18%;
+            border-radius: 3px;
+        }
+
+        .message {
+            margin: 0;
+            font-family: "Cormorant Garamond", serif;
+            font-size: 1.35rem;
+            line-height: 1.55;
+            color: var(--ink);
+        }
+
+        .hearts {
+            display: block;
+            margin-top: 14px;
+            color: var(--burgundy);
+            letter-spacing: 0.2em;
+            animation: pulse 1.6s ease-in-out infinite;
+        }
+
+        .hint {
+            margin: 18px 0 0;
+            color: var(--muted);
+            font-size: 0.86rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        #letter,
+        #gallery {
+            display: none;
+        }
+
+        .letter-text {
+            text-align: left;
+            font-family: "Cormorant Garamond", serif;
+            font-size: 1.28rem;
+            line-height: 1.7;
+            color: var(--ink);
+        }
+
+        .letter-text p {
+            margin: 0 0 1em;
+        }
+
+        .signature {
+            margin-top: 28px;
+            text-align: right;
+            font-family: "Great Vibes", cursive;
+            font-size: 2rem;
+            color: var(--burgundy);
+            line-height: 1.2;
+        }
+
+        .gallery-wrap {
+            width: min(1120px, 100%);
+            text-align: center;
+            animation: rise 0.7s ease;
+        }
+
+        .gallery-wrap h1 {
+            color: var(--gold-soft);
+            margin-bottom: 8px;
+        }
+
+        .gallery-wrap .hint {
+            color: rgba(251, 246, 236, 0.78);
+            margin-bottom: 28px;
+        }
+
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 22px;
+        }
+
+        .gallery-item {
+            background: white;
+            padding: 10px 10px 16px;
+            border-radius: 4px;
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.22);
+            cursor: default;
+        }
+
+        .gallery-item:nth-child(odd) {
+            transform: rotate(-1.5deg);
+        }
+
+        .gallery-item:nth-child(even) {
+            transform: rotate(1.4deg);
+        }
+
+        .gallery-item img {
+            display: block;
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+        }
+
+        .caption {
+            margin: 10px 4px 0;
+            font-family: "Cormorant Garamond", serif;
+            font-size: 1.15rem;
+            color: var(--ink);
+        }
+
+        .back-btn {
+            margin-top: 28px;
+            border: 1px solid rgba(240, 217, 160, 0.55);
+            background: transparent;
+            color: var(--gold-soft);
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-family: "Outfit", sans-serif;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        .back-btn:hover {
+            background: rgba(240, 217, 160, 0.12);
+        }
+
+        @keyframes rise {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+
+        @media (max-width: 640px) {
+            .stage {
+                padding: 28px 12px 36px;
+                align-items: flex-start;
+            }
+
+            .gift {
+                padding: 28px 16px 18px;
+            }
+
+            .paper {
+                padding: 26px 16px 20px;
+            }
+
+            .cover-frame img {
+                height: 340px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="snow" aria-hidden="true"></div>
+
+    <main class="stage">
+        <section id="card" class="gift" onclick="showLetter()">
+            <div class="bow"><div class="bow-center"></div></div>
+            <div class="paper">
+                <div class="year">Christmas 2026</div>
+                <h1>Merry Christmas<br>Daphne!</h1>
+                <div class="cover-frame">
+                    <img src="images/cover.jpg" alt="Will and Daphne at the Golden Gate Bridge">
+                </div>
+                <p class="message">
+                    I hope you are having an amazing Christmas with your family.
+                    <br><br>
+                    Another year, and I still miss you so much.
+                    <span class="hearts">♥ ♥ ♥</span>
+                </p>
+                <p class="hint">Click to open</p>
+            </div>
+        </section>
+
+        <section id="letter" class="gift" onclick="showGallery()">
+            <div class="bow"><div class="bow-center"></div></div>
+            <div class="paper">
+                <div class="year">A letter for you</div>
+                <div class="letter-text">
+                    <p>Dear Daphne,</p>
+                    <p>I've really enjoyed another year with you. Thank you for being my grounding pillar through tough times, a ray of sunshine who makes me smile, and a support that pushes me to be better every day.</p>
+                    <p>We have our differences, yet that is what makes you special to me. I am sorry for the times I've let you down, but I promise to do better.</p>
+                    <p>I'm so grateful for the memories we've made together this year, the trips, the ordinary days, and everything in between. You are a Christmas miracle.</p>
+                    <div class="signature">
+                        Merry Christmas with all my love,<br>
+                        Will
+                    </div>
+                </div>
+                <p class="hint">Click to see our year</p>
+            </div>
+        </section>
+
+        <section id="gallery" class="gallery-wrap">
+            <h1>Our Year</h1>
+            <p class="hint">A few favorite memories from this year</p>
+            <div class="gallery-container">
+                <figure class="gallery-item">
+                    <img src="images/cover.jpg" alt="Golden Gate Bridge">
+                    <figcaption class="caption">Golden Gate day</figcaption>
+                </figure>
+                <figure class="gallery-item">
+                    <img src="images/orchard.jpg" alt="Pumpkin patch">
+                    <figcaption class="caption">Soergel Orchards</figcaption>
+                </figure>
+                <figure class="gallery-item">
+                    <img src="images/nintendo.jpg" alt="Super Nintendo World">
+                    <figcaption class="caption">Super Nintendo World</figcaption>
+                </figure>
+                <figure class="gallery-item">
+                    <img src="images/halloween.jpg" alt="Halloween">
+                    <figcaption class="caption">Halloween night</figcaption>
+                </figure>
+                <figure class="gallery-item">
+                    <img src="images/dinner.jpg" alt="Dinner">
+                    <figcaption class="caption">A cozy dinner</figcaption>
+                </figure>
+                <figure class="gallery-item">
+                    <img src="images/night.jpg" alt="Night out">
+                    <figcaption class="caption">A night out</figcaption>
+                </figure>
+            </div>
+            <button class="back-btn" type="button" onclick="resetToStart()">Back to the card</button>
+        </section>
+    </main>
+
+    <script>
+        const snow = document.querySelector(".snow");
+        for (let i = 0; i < 36; i++) {
+            const flake = document.createElement("span");
+            flake.style.left = Math.random() * 100 + "vw";
+            flake.style.opacity = String(0.25 + Math.random() * 0.7);
+            flake.style.width = flake.style.height = 3 + Math.random() * 5 + "px";
+            flake.style.animationDuration = 8 + Math.random() * 10 + "s";
+            flake.style.animationDelay = -Math.random() * 12 + "s";
+            snow.appendChild(flake);
+        }
+
+        function showLetter() {
+            document.getElementById("card").style.display = "none";
+            document.getElementById("letter").style.display = "block";
+            document.getElementById("gallery").style.display = "none";
+        }
+
+        function showGallery() {
+            document.getElementById("card").style.display = "none";
+            document.getElementById("letter").style.display = "none";
+            document.getElementById("gallery").style.display = "block";
+        }
+
+        function resetToStart() {
+            document.getElementById("gallery").style.display = "none";
+            document.getElementById("letter").style.display = "none";
+            document.getElementById("card").style.display = "block";
+        }
+    </script>
+</body>
+</html>
